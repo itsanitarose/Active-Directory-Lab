@@ -1,12 +1,8 @@
 # Active Directory Identity Management Lab
 
-## Overview
+## What I Am Building
 
-This project simulates an organisational identity environment using Windows Server 2022 and Active Directory.
-
-The objective is to understand how organisations manage user identities, align access with business responsibilities and enforce domain security policies.
-
-This environment also provides the foundation for my PowerShell Identity Lifecycle Automation project.
+I have set up an organisational identity environment using Windows Server 2022 and Active Directory. This lets me explore how identity management works in practice, how access should align with business needs, and how to apply security policies consistently. It also serves as the foundation for my PowerShell automation work.
 
 <BR>
 
@@ -50,47 +46,20 @@ Promoted `IAMSTUDIO-DC01` to a domain controller for the `iamstudio.test` domain
 
 ## 2. Organisational Unit Structure
 
-Created departmental organisational units (OUs) using Active Directory Users and Computers to organise employee accounts according to the business structure.
+Created four departmental organisational units (OUs) using Active Directory Users and Computers to organise employee accounts according to the business structure.
 
 ![Departmental OU structure](screenshots/02-departmental-ou-structure.webp)
 
 <details>
-<summary><b>View directory structure and design reasoning (click to expand)</b></summary>
+<summary><b>View design reasoning (click to expand)</b></summary>
 
-### Directory Structure
-
-```text
-iamstudio.test
-│
-├── Finance (OU)
-│   ├── Finance-Readers (Security Group)
-│   └── 3 initial employee accounts
-│
-├── HR (OU)
-│   ├── HR-Admins (Security Group)
-│   └── 2 initial employee accounts
-│
-├── IT (OU)
-│   ├── IT-Helpdesk (Security Group)
-│   └── 3 initial employee accounts
-│
-├── Marketing (OU)
-│   ├── Marketing-Editors (Security Group)
-│   └── 2 initial employee accounts
-│
-└── Disabled (OU)
-```
-
-The Disabled OU was introduced during the development of the leaver automation workflow.
-
-### Design Reasoning
-
-- Organise identities according to department.
-- Simplify account administration.
-- Support targeted policies and delegated administration in future.
+- Simplify employee account administration.
+- Support department-specific policies and delegated administration.
 - Separate disabled accounts from active employee accounts.
 
-Organisational units provide administrative structure. Security groups are used to manage access permissions.
+The Disabled OU was introduced later during the development of the leaver automation workflow.
+
+**OUs organise identities. Security groups manage access through assigned permissions.**
 
 </details>
 
