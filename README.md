@@ -2,9 +2,9 @@
 
 ## What I Am Building
 
-I have set up an organisational identity environment using Windows Server 2022 and Active Directory. This lets me explore how identity management works in practice, how access should align with business needs, and how to apply security policies consistently. It also serves as the foundation for my PowerShell automation work.
+I have set up an organisational identity environment using Windows Server 2022 and Active Directory. This lets me explore how identity management works in practice, how access should align with business needs and how to apply security policies consistently.
 
-<BR>
+It also serves as the foundation for my PowerShell automation work.
 
 ## Business Scenario
 
@@ -23,15 +23,13 @@ flowchart TD
     E --> I[Marketing-Editors]
 ```
 
-<BR>
-
 ## 1. Infrastructure Deployment
 
 Installed Windows Server 2022 on Oracle VirtualBox, configured a static IP address and installed Active Directory Domain Services (AD DS) and DNS.
 
 Promoted `IAMSTUDIO-DC01` to a domain controller for the `iamstudio.test` domain.
 
-![Domain controller deployment](screenshots/01-domain-controller-deployment.webp)
+![Domain controller deployment](screenshoots/01-domain-controller-deployment.png)
 
 <details>
 <summary><b>View design reasoning (click to expand)</b></summary>
@@ -42,13 +40,11 @@ Promoted `IAMSTUDIO-DC01` to a domain controller for the `iamstudio.test` domain
 
 </details>
 
-<BR>
-
 ## 2. Organisational Unit Structure
 
 Created four departmental organisational units (OUs) using Active Directory Users and Computers to organise employee accounts according to the business structure.
 
-![Departmental OU structure](screenshots/02-departmental-ou-structure.webp)
+![Departmental OU structure](screenshoots/02-departmental-ou-structure.png)
 
 <details>
 <summary><b>View design reasoning (click to expand)</b></summary>
@@ -63,8 +59,6 @@ The Disabled OU was introduced later during the development of the leaver automa
 
 </details>
 
-<BR>
-
 ## 3. Role-Based Access Control (RBAC)
 
 Created security groups to represent different business access requirements and assigned ten initial employee accounts to their respective groups.
@@ -76,24 +70,22 @@ Created security groups to represent different business access requirements and 
 | IT | IT-Helpdesk | IT support access |
 | Marketing | Marketing-Editors | Marketing editing access |
 
-![Finance group membership](screenshots/03-finance-group-members.webp)
+![Finance group membership](screenshoots/03-finance-group-members.png)
 
 <details>
 <summary><b>View all group memberships and design reasoning (click to expand)</b></summary>
 
 ### HR
 
-![HR group membership](screenshots/04-hr-group-members.webp)
+![HR group membership](screenshoots/04-hr-group-members.png)
 
 ### IT
 
-![IT group membership](screenshots/05-it-group-members.webp)
+![IT group membership](screenshoots/05-it-group-members.png)
 
 ### Marketing
 
-![Marketing group membership](screenshots/06-marketing-group-members.webp)
-
-<BR>
+![Marketing group membership](screenshoots/06-marketing-group-members.png)
 
 ### Design Reasoning
 
@@ -106,8 +98,6 @@ The groups represent intended access roles. Permissions to actual business appli
 
 </details>
 
-<BR>
-
 ## 4. Naming Conventions
 
 | Object | Convention | Example |
@@ -115,11 +105,9 @@ The groups represent intended access roles. Permissions to actual business appli
 | User account (automated provisioning) | firstname.lastname | ethan.reed |
 | Security group | Department-Role | Finance-Readers |
 | Organisational unit | Department name | Finance |
-| Domain controller | Environment-ServerRole | IAMSTUDIO-DC01 |
+| Domain controller | Environment-ServerRoleNumber | IAMSTUDIO-DC01 |
 
 Consistent naming makes identities easier to identify, supports access reviews and simplifies automation.
-
-<BR>
 
 ## 5. Domain Security Policies
 
@@ -127,7 +115,7 @@ Configured domain-level password and account lockout policies using Group Policy
 
 ### Password Policy
 
-![Password policy](screenshots/07-password-policy.webp)
+![Password policy](screenshoots/07-password-policy.png)
 
 <details>
 <summary><b>View password settings and design reasoning (click to expand)</b></summary>
@@ -149,11 +137,9 @@ These settings were configured for lab testing and do not represent a recommende
 
 </details>
 
-<BR>
-
 ### Account Lockout Policy
 
-![Account lockout policy](screenshots/08-account-lockout-policy.webp)
+![Account lockout policy](screenshoots/08-account-lockout-policy.png)
 
 <details>
 <summary><b>View lockout settings and design reasoning (click to expand)</b></summary>
@@ -172,13 +158,11 @@ However, restrictive thresholds can also prevent legitimate employees from acces
 
 </details>
 
-<BR>
-
 ## 6. Configuration Validation
 
 Used PowerShell to refresh Group Policy and verify the configured domain password and account lockout settings directly in Active Directory.
 
-![Domain policy validation](screenshots/09-domain-policy-validation.webp)
+![Domain policy validation](screenshoots/09-domain-policy-validation.png)
 
 <details>
 <summary><b>View PowerShell commands and validation results (click to expand)</b></summary>
@@ -203,8 +187,6 @@ Live account lockout behaviour was not tested as part of this validation.
 
 </details>
 
-<BR>
-
 ## Reflections
 
 Building the directory manually helped me understand the distinction between organising identities and managing their access.
@@ -214,9 +196,6 @@ I also recognised that security policies involve trade-offs. An account lockout 
 Creating and managing accounts manually helped me understand why consistency in naming, directory structure and group membership matters before introducing automation.
 
 This lab gave me the practical foundation to move from manual identity administration to automated lifecycle management.
-
-<BR>
-
 
 ## Related Project
 
